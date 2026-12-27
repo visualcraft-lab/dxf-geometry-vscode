@@ -1,0 +1,58 @@
+{
+  "name": "dxf-geometry-check",
+  "displayName": "DXF Geometry Check",
+  "description": "Compute 2D CAD/DXF polyline metrics, raster DPI-to-millimeter calibration, 1:N architectural scale conversion, and quick ASCII DXF structure inspection from the VS Code Command Palette.",
+  "version": "0.1.0",
+  "publisher": "visualcraft-lab",
+  "license": "MIT",
+  "homepage": "https://imgtocad.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/visualcraft-lab/dxf-geometry-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/visualcraft-lab/dxf-geometry-vscode/issues"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "keywords": [
+    "dxf",
+    "cad",
+    "geometry",
+    "polyline",
+    "dpi",
+    "architecture",
+    "scale"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "dxfGeometry.pixelsToMM",
+        "title": "DXF Geometry: Convert Raster Pixels to Millimeters (DPI)"
+      },
+      {
+        "command": "dxfGeometry.scaleConvert",
+        "title": "DXF Geometry: Convert Paper to Model Scale (1:N)"
+      },
+      {
+        "command": "dxfGeometry.polylineMetrics",
+        "title": "DXF Geometry: Compute Polyline Length, Area & Bounding Box"
+      },
+      {
+        "command": "dxfGeometry.inspectActiveDxf",
+        "title": "DXF Geometry: Inspect Active ASCII DXF Buffer"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/dxf-geometry.test.js"
+  }
+}
